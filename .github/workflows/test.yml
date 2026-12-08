@@ -1,0 +1,19 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run ai-slop-detector unit tests
+        run: python3 -m unittest discover -s skills/ai-slop-detector/scripts -v
+      - name: Smoke-check slopx scanner
+        run: python3 skills/slopx/scripts/check.py scan README.md

@@ -43,6 +43,15 @@ For an unpublished local checkout, inspect its contents with `npx skills add . -
 
 Installers and hosts determine discovery, automatic selection, and permissions. These packages do not impose an invocation policy. Optional `agents/openai.yaml` files provide interface metadata; the core instructions do not depend on them. Selecting a skill does not authorize publication, disclosure of private material, or unrelated external changes.
 
+## Verify
+
+Run the Python 3 helper tests and smoke-check `slopx` locally with no extra dependencies:
+
+```sh
+python3 -m unittest discover -s skills/ai-slop-detector/scripts -v
+python3 skills/slopx/scripts/check.py scan README.md
+```
+
 ## Compatibility
 
 The canonical format is a [standard skill folder](https://agentskills.io/specification): `SKILL.md`, relative resources, and a license. Provider-neutral instructions still need the capabilities listed above.
